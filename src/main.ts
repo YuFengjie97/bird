@@ -1,21 +1,24 @@
 import './style.css'
-import { initScene, scene, camera } from './world/scene'
+import { initScene, scene, camera, control } from './world/scene'
 import * as THREE from 'three'
 import {setEnv} from './world/envMap'
 import GlowCrystal from './world/glowCrystal'
 import { setLight } from './world/light'
+import Bird from './world/Bird'
 
 
 
 (async() => {
   await initScene()
-  camera.position.set(0,1,10)
+  camera.position.set(0,6,15)
+  control.target.set(0,6,0)
 
-  const axesHelper = new THREE.AxesHelper(10)
-  scene.add(axesHelper)
+  // const axesHelper = new THREE.AxesHelper(10)
+  // scene.add(axesHelper)
 
   setLight()
   setEnv()
 
-  GlowCrystal()
+  // GlowCrystal()
+  Bird()
 })()
